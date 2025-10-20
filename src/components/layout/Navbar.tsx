@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -18,7 +18,7 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const { isConnected, address, isAdmin, disconnectWallet } = useWallet();
+  const { isConnected, address, isAdmin, disconnectWallet, isLoading } = useWallet();
   const { pathname } = useLocation();
 
   const navLinks = [
@@ -84,7 +84,7 @@ export function Navbar() {
                     </Button>
                   </div>
                 ) : (
-                  <Button onClick={() => setIsModalOpen(true)}>
+                  <Button onClick={() => setIsModalOpen(true)} isLoading={isLoading}>
                     Connect Wallet
                   </Button>
                 )}

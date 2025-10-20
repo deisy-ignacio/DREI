@@ -1,5 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
+import { Loader2 } from 'lucide-react';
 
 type ButtonProps = {
   children: React.ReactNode;
@@ -11,6 +11,7 @@ type ButtonProps = {
   type?: 'button' | 'submit' | 'reset';
   icon?: React.ReactNode;
   className?: string; // ✅ Add support
+  isLoading?:boolean
 };
 
 export function Button({
@@ -23,6 +24,7 @@ export function Button({
   type = 'button',
   icon,
   className = '', // ✅ Add default value
+  isLoading
 }: ButtonProps) {
   const baseStyles = 'inline-flex items-center justify-center rounded-md font-medium focus:outline-none transition-colors';
   const variantStyles = {
@@ -37,13 +39,14 @@ export function Button({
     lg: 'px-6 py-3 text-base',
   };
   const widthStyle = fullWidth ? 'w-full' : '';
-  const disabledStyle = disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
+  const disabledStyle = (disabled||isLoading) ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
+  const spinnerSize = size === 'sm' ? 14 : size === 'lg' ? 20 : 16;
 
   return (
     <motion.button
       type={type}
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled ||  isLoading}
       whileTap={{ scale: disabled ? 1 : 0.97 }}
       whileHover={{ scale: disabled ? 1 : 1.03 }}
       className={`
@@ -55,8 +58,13 @@ export function Button({
         ${className}  // ✅ Append user-defined className
       `}
     >
-      {icon && <span className="mr-2">{icon}</span>}
-      {children}
+      {isLoading && (
+        <Loader2 className="animate-spin absolute" size={spinnerSize} />
+      )}
+      <span className={isLoading ? 'opacity-0' : 'inline-flex items-center'}>
+        {icon && <span className="mr-2">{icon}</span>}
+        {children}
+      </span>
     </motion.button>
   );
 }

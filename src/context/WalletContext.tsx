@@ -1,8 +1,9 @@
-import React, { useState, createContext, useContext } from 'react';
+import  { useState, createContext, useContext } from 'react';
 type WalletContextType = {
   isConnected: boolean;
   address: string | null;
   isAdmin: boolean;
+  isLoading: boolean;
   connectWallet: () => void;
   disconnectWallet: () => void;
 };
@@ -15,13 +16,25 @@ export function WalletProvider({
   const [isConnected, setIsConnected] = useState(false);
   const [address, setAddress] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const connectWallet = () => {
-    // Mock wallet connection
-    setIsConnected(true);
-    setAddress('0x1234...5678');
-    // Check if admin (would be verified through proper authentication)
-    setIsAdmin(Math.random() > 0.8); // 20% chance of being admin for demo
+   const [isLoading, setIsLoading] = useState(false); 
+
+  
+   const connectWallet = async () => {
+    setIsLoading(true);     
+    try {
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      
+      setIsConnected(true);
+      setAddress('0x1234...5678');
+      
+      setIsAdmin(Math.random() > 0.8); 
+    } catch (error) {
+      console.error('Failed to connect wallet:', error);
+    } finally {
+      setIsLoading(false); 
+    }
   };
+
   const disconnectWallet = () => {
     setIsConnected(false);
     setAddress(null);
@@ -31,6 +44,7 @@ export function WalletProvider({
     isConnected,
     address,
     isAdmin,
+    isLoading,
     connectWallet,
     disconnectWallet
   }}>
